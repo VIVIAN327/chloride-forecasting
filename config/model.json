@@ -1,0 +1,45 @@
+{
+  "station_names": [
+    "MGCC",
+    "Old Derry",
+    "Levi",
+    "Fletchers",
+    "Belfountain",
+    "Silver",
+    "Cataract",
+    "Hwy10"
+  ],
+  "stations": [
+    "MGCC",
+    "Old Derry",
+    "Levi",
+    "Fletchers",
+    "Belfountain",
+    "Silver",
+    "Cataract",
+    "Hwy10"
+  ],
+  "models": [
+    "CNN_GRU",
+    "iDiffTransformer",
+    "XGBoost",
+    "WaterQualityDL"
+  ],
+  "channels": "full",
+  "equal_loss": true,
+  "device": "cuda",
+  "seed": 42,
+  "smoke": false,
+  "clock": "hour_start_est",
+  "starts": "First target row. Issue is at its left boundary. target_times are interval ends.",
+  "hyperparameters": {
+    "epochs": 45,
+    "patience": 8,
+    "lr": 0.0005,
+    "supervised_batch": 128,
+    "pretrain_batch": 32,
+    "pretrain_mask": 0.5,
+    "xgb_trees_cap": 300,
+    "seed": 42
+  }
+}

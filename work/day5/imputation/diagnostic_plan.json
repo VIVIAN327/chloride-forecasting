@@ -1,0 +1,7 @@
+{
+  "version": "1.0",
+  "status": "Ancillary descriptive checks specified during the replay phase, before the first masked forecast.",
+  "scope": "Regenerate the masks independently, compare bitwise mask hashes for each season, replicate and year, and quantify reconstruction errors only on artificially hidden channel cells before predicting downstream errors. Pool channel errors over masked occurrences in sampled windows by predictor station, variable and method. Do not multiply imputation occurrences by model seed count or number of forecast stations.",
+  "unit": "Original predictor units. A positive signed difference indicates an imputation larger than the hidden value. Windows and donor realizations can overlap. This is a descriptive input-level diagnostic, with no inference treating cells as independent.",
+  "uncertainty": "Paired forecast differences include a descriptive winter and summer breakdown by target hour. Bootstrap generator PCG64 via NumPy default_rng([20261229, 7001, calendar_block_days, annual_start_year])."
+}

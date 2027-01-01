@@ -1,0 +1,42 @@
+{
+  "model": "CNN_GRU",
+  "variants": [
+    "no_Ta",
+    "no_Q",
+    "no_peer_Cl",
+    "no_local_history",
+    "Cl_only",
+    "local_Cl_only"
+  ],
+  "years": [
+    "y2017",
+    "y2018",
+    "y2019",
+    "y2020"
+  ],
+  "seeds": [
+    42,
+    43,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "sites": [
+    "MGCC",
+    "Old Derry",
+    "Levi",
+    "Fletchers",
+    "Belfountain",
+    "Silver",
+    "Cataract",
+    "Hwy10"
+  ],
+  "estimand": "Ablated MAE minus reference MAE. Positive means removing input increased error. Full model previously fit and audited. No retuning. Station-specific and common origins, equal station/seed/year, first compute metrics within each site-year-seed. 1-12 h average and h=1,5,12 contrasts, all leads retained.",
+  "rules": "Channels set to scaled zero before forward pass during fitting, validation and testing. All variants preserve the latest local Cl anchor, 24 slots, optimizer, loss, schedule, initial seeds. no_local_history masks the first 47 local Cl entries only. All eight checkpoints per ablation/fold/seed locked before testing. No target-period weather.",
+  "uncertainty": "7/14-day paired calendar blocks, 2000 resamples, shared across stations models seeds and horizons. No multiplicity adjustment. Conditional on fitted models and years.",
+  "shap": "All 5 splits, 9 seeds, 8 validation-supported CNN-GRU station models per cell. Exact four-group Shapley on training backgrounds, groups local chloride (incl. anchor), peer chloride, station air temperatures, flows. Explain concentration and predicted change separately. Compare within-history variation holding endpoints fixed. No engineered rates or trend input."
+}

@@ -1,0 +1,16 @@
+{
+  "src/scalar_meteorology.py": "66d92f9a59655c1010a35588eb941cfee0d4b6f23b65bceee521e2fb7e311c2f",
+  "vendor/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "vendor/idiff/attention.py": "859c4a0c2b46b3b78431dcc5d129494027c8012af55fd0fa1ca3b7ea07f803a2",
+  "vendor/idiff/embedding.py": "5efbf84582e5a9a8b675d50d6dc763cf84382190e124f4a0836607501f0bf7ea",
+  "vendor/idiff/encoder.py": "10b53026ad564a2629e4ef778430c28e7e88d52734ed5e989d945c74fd62dbdd",
+  "vendor/idiff/masking.py": "737ccb620cdbc564657be281d07371b50184f948f1e86f209b4947130b4896eb",
+  "vendor/idiff/model.py": "b87c671158f1960cdef94ee31d4de98985adaf2e3864114c082646af916b72c9",
+  "vendor/idiff/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "vendor/wqdl/attention.py": "d53aaaf939976f5c956cd3c7997e7de6f2288df7c7a36c83248c8ee8dc7222ce",
+  "vendor/wqdl/encoder.py": "b30455e76f9e3d976ed8fc80124352ca620bf5816f2a7d89d0fc2ff14511b556",
+  "vendor/wqdl/masking.py": "737ccb620cdbc564657be281d07371b50184f948f1e86f209b4947130b4896eb",
+  "vendor/wqdl/model.py": "dde79998e5ffd054594b0fab506a43ba31f9e6117c1779de50aa0592ba884255",
+  "vendor/wqdl/prompt.py": "691286660e7032caf8dd01d8756baf159d3b8f2c20125c154e11a2b8e8c87aac",
+  "vendor/wqdl/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

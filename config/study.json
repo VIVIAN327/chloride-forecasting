@@ -1,0 +1,96 @@
+{
+  "version": 1,
+  "stations": [
+    "MGCC",
+    "Old Derry",
+    "Levi",
+    "Fletchers",
+    "Belfountain",
+    "Silver",
+    "Cataract",
+    "Hwy10"
+  ],
+  "models": [
+    "CNN_GRU",
+    "iDiffTransformer",
+    "XGBoost",
+    "WaterQualityDL"
+  ],
+  "seeds": [
+    42,
+    43,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "design": {
+    "fixed": {
+      "start": "2015-03-31 10:00:00",
+      "validation_start": "2018-11-10 04:00:00",
+      "test_start": "2019-06-18 03:00:00",
+      "test_stop_exclusive": "2021-04-08 00:00:00",
+      "rows": 52790,
+      "train_hours": 31674,
+      "validation_hours": 5279,
+      "test_hours": 15837
+    },
+    "y2017": {
+      "start": "2015-03-31 10:00:00",
+      "validation_start": "2016-04-01 00:00:00",
+      "test_start": "2017-04-01 00:00:00",
+      "test_stop_exclusive": "2018-04-01 00:00:00",
+      "rows": 26318,
+      "train_hours": 8798,
+      "validation_hours": 8760,
+      "test_hours": 8760
+    },
+    "y2018": {
+      "start": "2015-03-31 10:00:00",
+      "validation_start": "2017-04-01 00:00:00",
+      "test_start": "2018-04-01 00:00:00",
+      "test_stop_exclusive": "2019-04-01 00:00:00",
+      "rows": 35078,
+      "train_hours": 17558,
+      "validation_hours": 8760,
+      "test_hours": 8760
+    },
+    "y2019": {
+      "start": "2015-03-31 10:00:00",
+      "validation_start": "2018-04-01 00:00:00",
+      "test_start": "2019-04-01 00:00:00",
+      "test_stop_exclusive": "2020-04-01 00:00:00",
+      "rows": 43862,
+      "train_hours": 26318,
+      "validation_hours": 8760,
+      "test_hours": 8784
+    },
+    "y2020": {
+      "start": "2015-03-31 10:00:00",
+      "validation_start": "2019-04-01 00:00:00",
+      "test_start": "2020-04-01 00:00:00",
+      "test_stop_exclusive": "2021-04-01 00:00:00",
+      "rows": 52622,
+      "train_hours": 35078,
+      "validation_hours": 8784,
+      "test_hours": 8760
+    }
+  },
+  "units": "Cl mg/L, air temperature degC, Q m3/s. Fixed EST left labels. Retrospective.",
+  "features": "Historical 8 x (Cl, Ta, Q), no target weather or centered smoothing, 48 h to h=1..12 ending at t+h",
+  "equal_horizon": true,
+  "selection": "Early stopping and tree selection use the validation split. For the four-model ranking use the mean of nine single-seed validation MAEs, equal weights over common origins, sites and leads. No seed selection.",
+  "primary": "Fixed split and annual folds evaluated separately, mean of individual-seed metrics and sample SD. Site-specific and common starts. No pooling fixed and rolling results.",
+  "rolling": "Four disjoint complete April to March tests, previous 12 months for validation. Expanding training. Same seed list. Summarize folds with equal weights. Retrospective, no fresh holdout.",
+  "uncertainty": "Paired 7-day calendar-block bootstrap with 14-day sensitivity, 2000 draws, same blocks across sites, seeds, horizons and models. NSE and decline, MAE difference. Conditional on fitted models. Seeds and years are not independent replications.",
+  "seasons": "Nov-Apr and May-Oct by target start. Use an additional contiguous winter Nov-Mar for year comparisons. High chloride target above station training 90th percentile.",
+  "baselines": [
+    "Persistence",
+    "AR48",
+    "Ridge"
+  ],
+  "xgboost": "Run all nine literal seed settings. Full row and column sampling, measure duplicate predictions and do not assume stochastic variability."
+}

@@ -1,0 +1,92 @@
+[
+  {
+    "package": "idiff",
+    "commit": "a8f571e439175d13a62d5713e72853a872e8d098",
+    "path": "src/model/iDiffTransformer.py",
+    "url": "https://raw.githubusercontent.com/jfmjfm/DIFFTransformer_WQ/a8f571e439175d13a62d5713e72853a872e8d098/src/model/iDiffTransformer.py",
+    "bytes": "3728",
+    "sha256": "d799cd4ab341d5d8f3a91cdf47d250fcdf600562da2857becfee34ca4d08ce34",
+    "used": "yes"
+  },
+  {
+    "package": "idiff",
+    "commit": "a8f571e439175d13a62d5713e72853a872e8d098",
+    "path": "src/layers/SelfAttention_Family.py",
+    "url": "https://raw.githubusercontent.com/jfmjfm/DIFFTransformer_WQ/a8f571e439175d13a62d5713e72853a872e8d098/src/layers/SelfAttention_Family.py",
+    "bytes": "36366",
+    "sha256": "b1320a6c515f2b9f1904e6a0122d1d076ec66aa644ecbeba06c7e79f64d90fc1",
+    "used": "yes"
+  },
+  {
+    "package": "idiff",
+    "commit": "a8f571e439175d13a62d5713e72853a872e8d098",
+    "path": "src/layers/Transformer_EncDec.py",
+    "url": "https://raw.githubusercontent.com/jfmjfm/DIFFTransformer_WQ/a8f571e439175d13a62d5713e72853a872e8d098/src/layers/Transformer_EncDec.py",
+    "bytes": "4916",
+    "sha256": "985c31f4ae187b08afaa9663dc960a40544b2ec33ab55389ceab3930edc1ce02",
+    "used": "yes"
+  },
+  {
+    "package": "idiff",
+    "commit": "a8f571e439175d13a62d5713e72853a872e8d098",
+    "path": "src/layers/Embed.py",
+    "url": "https://raw.githubusercontent.com/jfmjfm/DIFFTransformer_WQ/a8f571e439175d13a62d5713e72853a872e8d098/src/layers/Embed.py",
+    "bytes": "13504",
+    "sha256": "be2d8214585e825e4acc94e9737272a2002d13064f3f9566887b872aec643be0",
+    "used": "yes"
+  },
+  {
+    "package": "idiff",
+    "commit": "a8f571e439175d13a62d5713e72853a872e8d098",
+    "path": "utils/masking.py",
+    "url": "https://raw.githubusercontent.com/jfmjfm/DIFFTransformer_WQ/a8f571e439175d13a62d5713e72853a872e8d098/utils/masking.py",
+    "bytes": "832",
+    "sha256": "02f453e52cfaec65e34132923add80e7132f188706680fa86d7bd884976e09ef",
+    "used": "yes"
+  },
+  {
+    "package": "wqdl",
+    "commit": "70e9ead43dca3fd98807087f95ba9c8af377afbf",
+    "path": "model.py",
+    "url": "https://raw.githubusercontent.com/yueyue118/WaterQualityDL/70e9ead43dca3fd98807087f95ba9c8af377afbf/model.py",
+    "bytes": "11558",
+    "sha256": "391ab13cc9debe7f566370253d009dcb8a06e1a16d6b377dd22b404bdce4607f",
+    "used": "yes"
+  },
+  {
+    "package": "wqdl",
+    "commit": "70e9ead43dca3fd98807087f95ba9c8af377afbf",
+    "path": "prompt.py",
+    "url": "https://raw.githubusercontent.com/yueyue118/WaterQualityDL/70e9ead43dca3fd98807087f95ba9c8af377afbf/prompt.py",
+    "bytes": "6114",
+    "sha256": "9bed40460fbb1bd738605ab6200ae64aa733c2a8b9c77bbc4dcc079bdadf1222",
+    "used": "yes"
+  },
+  {
+    "package": "wqdl",
+    "commit": "70e9ead43dca3fd98807087f95ba9c8af377afbf",
+    "path": "SelfAttention_Family.py",
+    "url": "https://raw.githubusercontent.com/yueyue118/WaterQualityDL/70e9ead43dca3fd98807087f95ba9c8af377afbf/SelfAttention_Family.py",
+    "bytes": "14637",
+    "sha256": "8285c246abc62e68a157e2671d8b61e75c5d128780cbdb452911ea288209be94",
+    "used": "yes"
+  },
+  {
+    "package": "wqdl",
+    "commit": "70e9ead43dca3fd98807087f95ba9c8af377afbf",
+    "path": "Transformer_EncDec.py",
+    "url": "https://raw.githubusercontent.com/yueyue118/WaterQualityDL/70e9ead43dca3fd98807087f95ba9c8af377afbf/Transformer_EncDec.py",
+    "bytes": "5548",
+    "sha256": "b9e1f47f9332fc70c4e5d5d3ae4f76e802b090548a66d50b1c4120db992d1c2b",
+    "used": "yes"
+  },
+  {
+    "package": "wqdl",
+    "commit": "70e9ead43dca3fd98807087f95ba9c8af377afbf",
+    "path": "mask_strategy.py",
+    "url": "https://raw.githubusercontent.com/yueyue118/WaterQualityDL/70e9ead43dca3fd98807087f95ba9c8af377afbf/mask_strategy.py",
+    "bytes": "2051",
+    "sha256": "929a754f019e5e26cbaa31430767034a25d559e00c807dd8b3989f3d36a405e6",
+    "used": "no"
+  }
+]

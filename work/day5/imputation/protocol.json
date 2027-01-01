@@ -1,0 +1,33 @@
+{
+  "version": "1.0",
+  "purpose": "Post hoc, paired sensitivity to imposing realistic holes in otherwise fully observed inputs. Frozen CNN-GRU, no retraining, operational data or causal identification of naturally missing values.",
+  "years": [
+    "y2017",
+    "y2018",
+    "y2019",
+    "y2020"
+  ],
+  "seeds": [
+    42,
+    43,
+    45
+  ],
+  "model": "CNN_GRU",
+  "support": "All common test origins with 48 x 24 complete histories and all 12 positive targets at all eight sites. Hold origins, latest local chloride and reported target values fixed.",
+  "mask": "Each donor is a whole 48 h x 24 channel binary missingness matrix ending within fold training data. Require >=1 hole and all eight latest chloride values present. Select donors with replacement within issue season (Nov-Apr, May-Oct). Use all eligible donor hours without deduplication. Do not condition on target availability or concentration. Apply the same donor to all sites, seeds, leads and methods for one origin and replicate. Retain cross-channel shape and within-history runs, not between-origin outage continuity.",
+  "mask_replicates": 3,
+  "mask_rng": "NumPy default_rng with SeedSequence [20261229, annual fold start year, replicate number 1 to 3]. Within each replicate draw May-Oct first then Nov-Apr by ascending issue time. This generator controls input masks only.",
+  "methods": [
+    "complete",
+    "median",
+    "forward",
+    "seasonal"
+  ],
+  "fill": "Use frozen training transforms. Median is the original CNN training median in transformed channel space. Forward carries the most recent non-masked entry in that 48 h history, falling back to median until the first observation. Seasonal replaces each masked cell with its training median for that channel and that cell's Nov-Apr or May-Oct season, falling back to median if unavailable. Never backfill, use values outside the history for carry-forward, or use target/validation data to estimate a fill.",
+  "gate": "Verify plan hashes, training prefix, unchanged weights and predictions, untouched aligned targets. Before masked predictions replay every unmasked retained origin at all stations, leads and seeds, checking allclose with Day3 atol=0.0005 mg/L and rtol=0.00002. Stop on any mismatch.",
+  "primary": "12 h MAE (mg/L) and its paired differences against complete and against median, averaged equally over seeds, masks, sites and years after averaging over each station-year's eligible hours. Report signed bias and forecast displacement too. All seven-day resamples synchronized across sites, models, seeds, masks and leads.",
+  "secondary": "All 1-12 h lead scores, separate station and annual summaries, May-Oct vs Nov-Apr by target hour. Across-seed and across-mask SD of paired effects after averaging the other dimension. Keep samples paired. No test-driven choice of seeds or methods.",
+  "uncertainty": "2000 paired calendar-block bootstrap draws per block size, 7 days primary and 14 days sensitivity. Resample nonoverlapping calendar blocks with replacement separately within each test year starting 1 April, retaining the shorter final block. Use the same sampled origin blocks for all stations, leads, seeds, masks and methods. Average years equally, report percentile limits and usable draws. Conditional on fitted models, simulated mask realizations and observed sites and years. No multiplicity adjustment.",
+  "limits": "No claim about true unobserved values, prevalence, retraining, target gaps, excluded origins, MNAR selection bias or operational reporting. All sites' final chloride observations are protected. Only the complete-history subset is studied.",
+  "execution": "Single CPU model process, two intra-op threads, one inter-op thread, GPU disabled. Restrict source to the specified Day3 folds and seeds. No raw observations, row-level predictions, absolute paths or proprietary model code in the deliverable."
+}
